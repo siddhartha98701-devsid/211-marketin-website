@@ -8,7 +8,49 @@ export const prerender = false;
 
 const MAX_BODY_SIZE_BYTES = 10 * 1024; // 10 KB limit
 
-export const POST: APIRoute = async ({ request, clientAddress }) => {
+/** Runtime secrets: Cloudflare bindings first, then Node-style env. */
+function getEnv(locals: unknown, key: string): string | undefined {
+  const cfEnv = (locals as { runtime?: { env?: Record<string, unknown> } })?.runtime?.env;
+  const v = cfEnv?.[key] ?? (typeof process !== "undefined" ? process.env?.[key] : undefined);
+  return typeof v === "string" && v.trim().length > 0 ? v : undefined;
+}
+
+/** Read the body with a hard byte cap (Content-Length can be absent or wrong). */
+async function readBodyCapped(request: Request, maxBytes: number): Promise<string | null> {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const buf = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) { buf.set(c, offset); offset += c.byteLength; }
+  return new TextDecoder().decode(buf);
+}
+
+function unavailable(isJson: boolean): Response {
+  if (isJson) {
+    return new Response(
+      JSON.stringify({
+        success: false,
+        error: "We couldn't send your request just now. Please message us on WhatsApp and we'll do the check from there."
+      }),
+      { status: 503, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } }
+    );
+  }
+  return new Response(null, { status: 302, headers: { Location: "/free-nmc-check/?error=unavailable", "Cache-Control": "no-store" } });
+}
+
+export const POST: APIRoute = async ({ request, clientAddress, locals }) => {
   // 1. CSRF & Origin Verification (Exact Host Matching — reject before consuming quota)
   const origin = request.headers.get("origin");
   const referer = request.headers.get("referer");
@@ -91,15 +133,27 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const isJsonRequest = contentType.includes("application/json");
 
   try {
+    const isForm = contentType.includes("application/x-www-form-urlencoded");
+    if (!isJsonRequest && !isForm) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Unsupported Media Type." }),
+        { status: 415, headers: { "Content-Type": "application/json" } }
+      );
+    }
+    const bodyText = await readBodyCapped(request, MAX_BODY_SIZE_BYTES);
+    if (bodyText === null) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Payload exceeds maximum allowed size (10KB)." }),
+        { status: 413, headers: { "Content-Type": "application/json" } }
+      );
+    }
     if (isJsonRequest) {
-      rawData = await request.json();
-    } else if (
-      contentType.includes("application/x-www-form-urlencoded") ||
-      contentType.includes("multipart/form-data")
-    ) {
-      const formData = await request.formData();
-      formData.forEach((value, key) => {
-        rawData[key] = value.toString();
+      const parsed = JSON.parse(bodyText);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Expected an object");
+      rawData = parsed;
+    } else if (isForm) {
+      new URLSearchParams(bodyText).forEach((value, key) => {
+        rawData[key] = value;
       });
     } else {
       return new Response(
@@ -167,7 +221,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const validData = validationResult.data;
 
   // 8. Cloudflare Turnstile Verification (Fail-Closed on error)
-  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  const turnstileSecret = getEnv(locals, "TURNSTILE_SECRET_KEY");
+  if (!turnstileSecret && import.meta.env.PROD) {
+    console.error("[Security] TURNSTILE_SECRET_KEY is not set: bot verification is OFF in production.");
+  }
   const turnstileToken = validData["cf-turnstile-response"];
 
   if (turnstileSecret && turnstileSecret.trim().length > 0) {
@@ -220,7 +277,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const submissionTimestamp = new Date().toISOString();
 
   // 9. Dispatch Transactional Email via Resend
-  const resendApiKey = process.env.RESEND_API_KEY;
+  const resendApiKey = getEnv(locals, "RESEND_API_KEY");
   const businessEmail = SITE_CONFIG.placeholders.businessEmail;
 
   const emailSubject = `New Free NMC Check Request: ${safeOrg} (${safeRole})`;
@@ -300,19 +357,23 @@ Protocol: Review against the 15-point NMC checklist and deliver within 48 hours.
       });
 
       if (!emailResponse.ok) {
-        const errBody = await emailResponse.text();
-        console.error("[Email Error] Resend dispatch failed:", errBody);
+        console.error("[Email Error] Resend dispatch failed with status", emailResponse.status);
+        return unavailable(isJsonRequest); // never tell the visitor it worked when the lead was lost
       }
     } catch (emailErr) {
       console.error("[Email Error] Failed to connect to Resend API:", emailErr);
+      return unavailable(isJsonRequest);
     }
+  } else if (import.meta.env.PROD) {
+    console.error("[Email Error] RESEND_API_KEY is not set in production; submission not delivered.");
+    return unavailable(isJsonRequest);
   } else {
     // Development mode simulation
     console.log("----------------------------------------------------------------");
     console.log("ℹ️ [DEV SIMULATION] Free Check Request Received (No RESEND_API_KEY configured):");
     console.log(`To: ${businessEmail}`);
     console.log(`Subject: ${emailSubject}`);
-    console.log(`Organisation: ${safeOrg} | City: ${safeCity} | Role: ${safeRole}`);
+    console.log(`Role: ${safeRole}`);
     console.log("----------------------------------------------------------------");
   }
 

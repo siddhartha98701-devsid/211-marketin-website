@@ -114,6 +114,8 @@ const whatWeCheckItems = [
                   <option value="Clinic">Clinic</option>
                   <option value="Hospital">Hospital</option>
                   <option value="Diagnostics">Diagnostics</option>
+                  <option value="Sports centre">Sports centre</option>
+                  <option value="Fitness club">Fitness club</option>
                   <option value="Other">Other</option>
                 </select>
                 <span id="error-entityType" class="field-error hidden" aria-live="polite"></span>
@@ -232,6 +234,13 @@ const whatWeCheckItems = [
   if (params.get("submitted") === "1" && successBox && form) {
     form.classList.add("hidden");
     successBox.classList.remove("hidden");
+  }
+  const errParam = params.get("error");
+  if (errParam && errorBox && errorMsg) {
+    errorMsg.textContent = errParam === "unavailable"
+      ? "We couldn't send your request just now. Please message us on WhatsApp and we'll do the check from there."
+      : "Please verify all required fields and ensure formats are correct.";
+    errorBox.classList.remove("hidden");
   }
 
   if (form) {

@@ -17,6 +17,8 @@ export const ENTITY_TYPES = [
   "Clinic",
   "Hospital",
   "Diagnostics",
+  "Sports centre",
+  "Fitness club",
   "Other"
 ] as const;
 

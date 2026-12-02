@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
 ## Core Website Pages
 
 - ${baseUrl}/ : Doctor-founded, NMC-aware marketing for hospitals, clinics and diagnostic centres in Ahmedabad. Social media, Google, websites.
-- ${baseUrl}/healthcare-marketing/ : Ethical, premium marketing for hospitals, clinics, diagnostics and specialists, built around the NMC guidelines of 6 October 2026.
+- ${baseUrl}/healthcare-marketing/ : Ethical, premium marketing for hospitals, clinics, diagnostics, specialists, sports centres and fitness clubs, built around the NMC guidelines of 6 October 2026.
 - ${baseUrl}/services/ : Healthcare social media, Google Business Profile, local SEO, websites and communication audits for Ahmedabad clinics and hospitals.
 - ${baseUrl}/nmc-guidelines-2026/ : What doctors and hospitals can and can't post under the NMC guidelines dated 6 October 2026, in plain English.
 - ${baseUrl}/free-nmc-check/ : A free 15-point review of your clinic's Instagram, Google profile and website against the new NMC rules. One page, within 48 hours.

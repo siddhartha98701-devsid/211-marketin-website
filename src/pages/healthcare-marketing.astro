@@ -20,7 +20,9 @@ const whoWeWorkWith = [
   { title: "Hospitals and multi-speciality centres", image: "/assets/sector-hospitals.webp", alt: "Architectural exterior of a modern multi-speciality hospital in Ahmedabad" },
   { title: "Clinics and day-care centres", image: "/assets/sector-clinics.webp", alt: "Serene boutique clinic reception and consultation space" },
   { title: "Diagnostics and labs", image: "/assets/sector-diagnostics.webp", alt: "Modern high-precision diagnostic imaging and laboratory suite" },
-  { title: "Individual specialists", image: "/assets/sector-specialists.webp", alt: "Physician consultation desk with stethoscope and journal" }
+  { title: "Individual specialists", image: "/assets/sector-specialists.webp", alt: "Physician consultation desk with stethoscope and journal" },
+  { title: "Sports centres", image: "", alt: "" },
+  { title: "Fitness clubs", image: "", alt: "" }
 ];
 
 const whatChangesForYou = [
@@ -34,7 +36,7 @@ const whatChangesForYou = [
 <Layout title={title} description={description} canonicalPath="/healthcare-marketing/" schemas={[faqSchema, breadcrumbSchema]}>
   <PageHero
     id="healthcare-h1"
-    eyebrow="Hospitals · Clinics · Diagnostics · Specialists"
+    eyebrow="Hospitals · Clinics · Diagnostics · Specialists · Sports & fitness"
     lead="Patients choose healthcare on trust. We build that trust with clear information, calm design and content that respects the NMC guidelines."
   >
     Hospital and clinic marketing in Ahmedabad, done properly.
@@ -51,12 +53,18 @@ const whatChangesForYou = [
           <h2 id="who-heading" class="h-section">Who we work with</h2>
         </div>
       </div>
-      <div class="swipe-row grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+      <div class="swipe-row grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
         {whoWeWorkWith.map((item, i) => (
           <article class="card glass flex flex-col rounded-3xl" data-tilt="3">
-            <div class="relative aspect-[4/5] overflow-hidden rounded-t-3xl">
-              <img data-reveal-img src={item.image} alt={item.alt} width="800" height="1000" loading="lazy" decoding="async" class="card-img h-full w-full object-cover" />
-            </div>
+            {item.image ? (
+              <div class="relative aspect-[4/5] overflow-hidden rounded-t-3xl">
+                <img data-reveal-img src={item.image} alt={item.alt} width="800" height="1000" loading="lazy" decoding="async" class="card-img h-full w-full object-cover" />
+              </div>
+            ) : (
+              <div class="theme-navy relative flex aspect-[4/5] items-end overflow-hidden rounded-t-3xl bg-paper p-6" aria-hidden="true">
+                <span class="num text-[clamp(72px,8vw,112px)] text-brand-stone/25">0{i + 1}</span>
+              </div>
+            )}
             <h3 class="p-6 font-serif text-[24px] leading-tight">{item.title}</h3>
           </article>
         ))}
