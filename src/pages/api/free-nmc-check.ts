@@ -1,3 +1,4 @@
+/// <reference types="astro/client" />
 import type { APIRoute } from "astro";
 import { freeCheckFormSchema } from "../../schemas/form";
 import { SITE_CONFIG } from "../../config/site";
