@@ -27,3 +27,4 @@ Thumbs.db
 # Test reports
 lighthouse-*.json
 browser-verification-results.json
+hostinger-dist/
