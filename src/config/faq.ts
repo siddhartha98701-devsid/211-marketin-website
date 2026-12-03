@@ -31,7 +31,7 @@ export const FAQ_DATA: FAQItem[] = [
   },
   {
     question: "Do you work only with healthcare?",
-    answer: "Healthcare is our focus: hospitals, clinics, diagnostics and individual doctors in Ahmedabad and Gujarat."
+    answer: "Healthcare is our focus: hospitals, clinics, diagnostics and individual doctors in Ahmedabad and Gujarat. We also work with sports centres and fitness clubs."
   },
   {
     question: "How much does healthcare marketing cost?",

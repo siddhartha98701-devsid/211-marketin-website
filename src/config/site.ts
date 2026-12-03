@@ -83,9 +83,9 @@ export const SITE_CONFIG: SiteConfig = {
   // PLACEHOLDERS: Configured via environment variables or confirmed before launch
   placeholders: {
     // TODO: Confirm final production domain with client
-    siteUrl: (typeof process !== "undefined" && process.env?.SITE_URL) || "https://211marketing.in",
+    siteUrl: (typeof process !== "undefined" && process.env?.SITE_URL) || "https://211marketing.com",
     // TODO: Confirm official business email with client
-    businessEmail: (typeof process !== "undefined" && process.env?.BUSINESS_EMAIL) || "contact@211marketing.in",
+    businessEmail: (typeof process !== "undefined" && process.env?.BUSINESS_EMAIL) || "contact@211marketing.com",
     // TODO: Confirm clinic operating / consultation hours with client
     hours: "Mon–Sat, 10:00 am–7:00 pm",
     // TODO: Update whenever NMC guidance is revised
@@ -106,10 +106,10 @@ export const SITE_CONFIG: SiteConfig = {
 export function getUnresolvedPlaceholders(): string[] {
   const unresolved: string[] = [];
   if (!process.env.SITE_URL) {
-    unresolved.push("SITE_URL is using placeholder fallback (https://211marketing.in). Set SITE_URL in .env");
+    unresolved.push("SITE_URL is using placeholder fallback (https://211marketing.com). Set SITE_URL in .env");
   }
   if (!process.env.BUSINESS_EMAIL) {
-    unresolved.push("BUSINESS_EMAIL is using placeholder fallback (contact@211marketing.in). Set BUSINESS_EMAIL in .env");
+    unresolved.push("BUSINESS_EMAIL is using placeholder fallback (contact@211marketing.com). Set BUSINESS_EMAIL in .env");
   }
   return unresolved;
 }

@@ -5,7 +5,7 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://211marketing.in',
+  site: process.env.SITE_URL || 'https://211marketing.com',
   output: 'static',
   adapter: cloudflare({
     imageService: 'passthrough'
@@ -13,7 +13,7 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
-      filter: (page) => !page.includes('/api/'),
+      filter: (page) => !page.includes('/api/') && !page.includes('/404'),
       changefreq: 'weekly',
       priority: 0.7
     })

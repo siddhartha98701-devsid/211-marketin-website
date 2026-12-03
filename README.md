@@ -85,8 +85,8 @@ cp .env.example .env
 
 | Variable | Description | Default / Example |
 | :--- | :--- | :--- |
-| `SITE_URL` | Base production URL for canonicals, OG, and JSON-LD | `https://211marketing.in` |
-| `BUSINESS_EMAIL` | Official inbox receiving free NMC check requests | `contact@211marketing.in` |
+| `SITE_URL` | Base production URL for canonicals, OG, and JSON-LD | `https://211marketing.com` |
+| `BUSINESS_EMAIL` | Official inbox receiving free NMC check requests | `contact@211marketing.com` |
 | `RESEND_API_KEY` | Transactional email API key from [resend.com](https://resend.com) | `re_12345678...` (Simulated in console if omitted) |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile Site Key for bot protection | `0x4AAAAAA...` (Optional in local dev) |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile Secret Key for verification | `0x4AAAAAA...` (Bypassed with dev log if omitted) |
@@ -178,8 +178,8 @@ node scripts/verify-browser.mjs
      - **Build command**: `npm run build`
      - **Build output directory**: `dist`
 3. Under **Settings** > **Environment variables**, configure:
-   - `SITE_URL`: `https://211marketing.in`
-   - `BUSINESS_EMAIL`: `contact@211marketing.in`
+   - `SITE_URL`: `https://211marketing.com`
+   - `BUSINESS_EMAIL`: `contact@211marketing.com`
    - `RESEND_API_KEY`: `re_...`
    - `TURNSTILE_SECRET_KEY`: `0x4...`
    - `PUBLIC_TURNSTILE_SITE_KEY`: `0x4...`

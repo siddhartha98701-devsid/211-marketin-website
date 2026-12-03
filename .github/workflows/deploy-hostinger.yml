@@ -1,0 +1,41 @@
+name: Build for Hostinger
+
+# Builds the static site and publishes it to the `hostinger` branch.
+# In Hostinger hPanel > Advanced > Git, deploy branch `hostinger`
+# into public_html (the folder must be empty on first deploy).
+on:
+  push:
+    branches: [main, feat/brand-logo]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build Hostinger bundle
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://211marketing.com' }}
+          BUSINESS_EMAIL: ${{ vars.BUSINESS_EMAIL || 'contact@211marketing.com' }}
+        run: bash scripts/build-hostinger.sh
+      - name: Publish to hostinger branch
+        run: |
+          cd hostinger-dist
+          git init -q -b hostinger
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Hostinger build from ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" hostinger
