@@ -37,5 +37,5 @@ jobs:
       - name: Production Static Build
         run: npx astro build
         env:
-          SITE_URL: "https://211marketing.in"
-          BUSINESS_EMAIL: "contact@211marketing.in"
+          SITE_URL: "https://211marketing.com"
+          BUSINESS_EMAIL: "contact@211marketing.com"

@@ -3,7 +3,7 @@
 # Output: hostinger-dist/  -> upload its CONTENTS into public_html.
 set -euo pipefail
 export SITE_URL="${SITE_URL:-https://211marketing.com}"
-export BUSINESS_EMAIL="${BUSINESS_EMAIL:-contact@211marketing.in}"
+export BUSINESS_EMAIL="${BUSINESS_EMAIL:-contact@211marketing.com}"
 npm run build
 rm -rf hostinger-dist
 cp -a dist hostinger-dist

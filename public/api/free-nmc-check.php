@@ -143,7 +143,7 @@ if ($tsSecret !== '') {
 }
 
 // Email
-$to = cfg('BUSINESS_EMAIL') ?: 'contact@211marketing.in';
+$to = cfg('BUSINESS_EMAIL') ?: 'contact@211marketing.com';
 $from = cfg('MAIL_FROM') ?: ('noreply@' . preg_replace('/^www\./', '', $host));
 $clean = fn(string $v) => trim(preg_replace('/[\r\n\t]+/', ' ', $v));
 $e = fn(string $v) => htmlspecialchars($clean($v), ENT_QUOTES, 'UTF-8');

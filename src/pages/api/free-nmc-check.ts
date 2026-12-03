@@ -349,7 +349,7 @@ Protocol: Review against the 15-point NMC checklist and deliver within 48 hours.
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          from: "211 Marketing Notifications <noreply@211marketing.in>",
+          from: "211 Marketing Notifications <noreply@211marketing.com>",
           to: [businessEmail],
           subject: emailSubject,
           html: emailHtml,

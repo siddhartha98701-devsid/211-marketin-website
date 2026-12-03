@@ -28,7 +28,7 @@ jobs:
       - name: Build Hostinger bundle
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://211marketing.com' }}
-          BUSINESS_EMAIL: ${{ vars.BUSINESS_EMAIL || 'contact@211marketing.in' }}
+          BUSINESS_EMAIL: ${{ vars.BUSINESS_EMAIL || 'contact@211marketing.com' }}
         run: bash scripts/build-hostinger.sh
       - name: Publish to hostinger branch
         run: |

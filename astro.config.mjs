@@ -5,7 +5,7 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://211marketing.in',
+  site: process.env.SITE_URL || 'https://211marketing.com',
   output: 'static',
   adapter: cloudflare({
     imageService: 'passthrough'

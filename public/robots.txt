@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://211marketing.in/sitemap-index.xml
+Sitemap: https://211marketing.com/sitemap-index.xml
